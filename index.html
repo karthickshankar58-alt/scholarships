@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scholarships — Karthick Ravisankar</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --page-bg: #ffffff;
+    --border: #eff2f5;
+    --border-strong: #cfd6e4;
+    --text: #17181b;
+    --text-2: #58667e;
+    --text-3: #a6b0c3;
+    --hover: #f8fafd;
+    --primary: #3861fb;
+    --primary-hover: #2c4dc7;
+    --primary-bg: #eff3ff;
+    --success: #16c784;
+    --success-bg: #e6faf1;
+    --danger: #ea3943;
+    --danger-bg: #fdecee;
+    --warning: #f6b83b;
+    --purple: #7c3aed;
+    --purple-bg: #f3ecff;
+    --sh-l: 4px 0 6px -6px rgba(0,0,0,0.10);
+    --sh-r: -4px 0 6px -6px rgba(0,0,0,0.10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* Header */
+  .top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 22px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.02em; font-weight: 700; color: var(--text); }
+  .sub { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+  .last-upd { color: var(--text-3); font-size: 12px; }
+
+  /* Tabs — CMC-like text tabs with blue underline */
+  .tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .tab { padding: 10px 16px; cursor: pointer; border: none; background: transparent; font-size: 14px; color: var(--text-2); border-bottom: 2px solid transparent; font-family: inherit; font-weight: 500; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--primary); font-weight: 600; }
+  .count { background: var(--hover); color: var(--text-2); padding: 2px 8px; border-radius: 10px; margin-left: 6px; font-size: 11px; font-weight: 500; border: 1px solid var(--border); }
+
+  /* Filter chips row — CMC style */
+  .filters { padding: 8px 0 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .fg { display: flex; align-items: center; gap: 8px; }
+  .fg > label { font-size: 12px; color: var(--text-2); font-weight: 500; }
+  .chip-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; color: var(--text-2); cursor: pointer; font-family: inherit; font-weight: 500; transition: all 0.15s; }
+  .chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip.active { background: var(--primary-bg); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
+  .chip.active .dot { background: var(--primary); }
+
+  select { padding: 7px 30px 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font-size: 12.5px; color: var(--text); cursor: pointer; font-family: inherit; appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%2358667e' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: right 10px center; }
+  select:hover { border-color: var(--border-strong); }
+  select:focus { outline: none; border-color: var(--primary); }
+
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+  .switch input { display: none; }
+  .track { width: 34px; height: 20px; background: #d1d5db; border-radius: 999px; position: relative; transition: background 0.2s; }
+  .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .switch input:checked + .track { background: var(--primary); }
+  .switch input:checked + .track::after { transform: translateX(14px); }
+  .switch-label { font-size: 12.5px; color: var(--text-2); }
+
+  .col-mgr { position: relative; margin-left: auto; }
+  .btn-ghost { padding: 7px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font-size: 12.5px; color: var(--text); cursor: pointer; font-family: inherit; font-weight: 500; }
+  .btn-ghost:hover { background: var(--hover); border-color: var(--border-strong); }
+  .col-panel { position: absolute; top: 40px; right: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); min-width: 200px; z-index: 30; display: none; }
+  .col-panel.show { display: block; }
+  .col-panel label { display: flex; align-items: center; gap: 10px; padding: 7px 10px; font-size: 13px; color: var(--text); cursor: pointer; border-radius: 5px; }
+  .col-panel label:hover { background: var(--hover); }
+  .col-panel input { margin: 0; accent-color: var(--primary); }
+
+  .applied-sync { background: var(--primary-bg); border: 1px solid #d5e1ff; padding: 10px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; color: var(--primary-hover); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .copy-btn { background: var(--primary); color: white; padding: 6px 14px; border-radius: 5px; border: none; cursor: pointer; font-size: 12px; font-family: inherit; font-weight: 500; }
+  .copy-btn:hover { background: var(--primary-hover); }
+
+  /* Table */
+  .table-wrap { background: var(--bg); border-top: 1px solid var(--border); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+
+  thead th {
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    text-align: left;
+    padding: 20px 12px 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 2;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  thead th .th-sub { display: block; color: var(--text-2); font-weight: 400; font-size: 11.5px; margin-top: 3px; }
+  thead th.sortable { cursor: pointer; user-select: none; }
+  thead th.sortable:hover { background: var(--hover); }
+  thead th.sortable .arrow { color: var(--primary); margin-left: 4px; font-size: 10px; }
+
+  tbody td {
+    background: var(--bg);
+    padding: 20px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tbody tr:hover td { background: var(--hover); }
+
+  /* Sticky */
+  th.sticky-l, td.sticky-l { position: sticky; z-index: 3; box-shadow: var(--sh-l); }
+  thead th.sticky-l { z-index: 4; }
+  th.sticky-r, td.sticky-r { position: sticky; right: 0; z-index: 3; box-shadow: var(--sh-r); }
+  thead th.sticky-r { z-index: 4; }
+  .col-num { left: 0; min-width: 40px; max-width: 40px; padding-left: 16px !important; text-align: left; color: var(--text-3); font-weight: 400; font-size: 13px; }
+  .col-schol { left: 40px; }
+
+  /* Scholarship cell */
+  .schol-row { display: flex; gap: 10px; align-items: flex-start; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 700; flex-shrink: 0; letter-spacing: -0.02em; }
+  .schol-info { flex: 1; min-width: 0; }
+  .schol-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; line-height: 1.4; display: inline-block; }
+  .schol-link:hover { color: var(--primary); }
+  .provider { color: var(--text-2); font-size: 12px; margin-top: 3px; line-height: 1.4; }
+  .status-line { margin-top: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .status-actionable { color: var(--success); }
+  .status-blocked { color: var(--purple); }
+  .status-watch { color: var(--text-3); }
+
+  /* Fit — colored bold number */
+  .fit-cell { text-align: left; font-weight: 700; font-size: 15px; }
+  .fit-9, .fit-10 { color: var(--success); }
+  .fit-7, .fit-8 { color: #22c55e; }
+  .fit-5, .fit-6 { color: var(--warning); }
+  .fit-3, .fit-4 { color: #f97316; }
+  .fit-1, .fit-2 { color: var(--danger); }
+
+  /* Deadline urgency */
+  .deadline-urgent { color: var(--danger); font-weight: 600; }
+  .deadline-medium { color: var(--warning); font-weight: 500; }
+  .deadline-days { color: var(--text-3); font-size: 12px; margin-top: 3px; }
+
+  .verified-yes { color: var(--success); font-weight: 500; }
+  .verified-no { color: var(--text-3); }
+  .admit-yes { color: var(--purple); font-weight: 500; }
+  .admit-no { color: var(--success); font-weight: 500; }
+
+  .docs-list { list-style: disc; margin: 0 0 0 16px; padding: 0; }
+  .docs-list li { font-size: 12px; color: var(--text-2); line-height: 1.6; }
+  .cell-block { color: var(--text); font-size: 13px; }
+  .muted { color: var(--text-2); }
+
+  /* Compact mode */
+  tbody.compact .clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  tbody.compact td { padding: 14px 12px; }
+  tbody.compact .docs-list { list-style: none; margin: 0; padding: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+  tbody.compact .docs-list li { display: inline; }
+  tbody.compact .docs-list li:not(:last-child)::after { content: ", "; }
+
+  /* Actions */
+  .sticky-r { min-width: 150px; max-width: 150px; }
+  .actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .btn { display: inline-block; padding: 7px 10px; border-radius: 6px; font-size: 12px; text-decoration: none; text-align: center; border: 1px solid transparent; cursor: pointer; font-family: inherit; font-weight: 500; width: 100%; }
+  .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-outline { background: var(--bg); color: var(--primary); border-color: var(--primary); }
+  .btn-outline:hover { background: var(--primary-bg); }
+  .btn-apply { background: var(--success); color: white; border-color: var(--success); }
+  .btn-apply:hover { background: #12a068; border-color: #12a068; }
+  .btn-applied { background: var(--success); color: white; border-color: var(--success); }
+  .btn-applied:hover { background: var(--bg); color: var(--success); }
+  .btn-danger { background: var(--bg); color: var(--danger); border-color: #fecaca; }
+  .btn-danger:hover { background: var(--danger-bg); }
+
+  /* Documents dropdown — hover triggered, positioned via JS to escape sticky stacking context */
+  .docs-drop { position: relative; width: 100%; display: inline-block; }
+  .docs-btn { padding: 7px 10px; border-radius: 6px; font-size: 12px; text-align: center; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-weight: 500; cursor: pointer; font-family: inherit; width: 100%; user-select: none; }
+  .docs-btn:hover, .docs-drop.open .docs-btn { background: var(--hover); border-color: var(--text); }
+  .docs-menu { position: fixed; padding-top: 6px; min-width: 260px; z-index: 1000; display: none; }
+  .docs-menu-inner { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 12px 32px rgba(15,20,30,0.16); }
+  .docs-section-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); font-weight: 600; padding: 8px 12px 4px; }
+  .docs-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: var(--text); font-size: 13px; }
+  .docs-item:hover { background: var(--primary-bg); color: var(--primary); }
+  .docs-item .icon { width: 24px; height: 24px; background: var(--hover); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--text-2); flex-shrink: 0; }
+  .docs-item:hover .icon { background: var(--primary); color: white; }
+  .docs-item .meta { flex: 1; min-width: 0; }
+  .docs-item .meta .name { font-weight: 500; color: inherit; }
+  .docs-item .meta .desc { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+  .docs-divider { height: 1px; background: var(--border); margin: 4px 6px; }
+
+  .empty { padding: 80px 40px; text-align: center; color: var(--text-3); font-size: 14px; background: var(--bg); }
+
+  /* Column widths — tight so 11 columns fit in the 1160px content area (1200 max - 40 padding) */
+  .col-country { min-width: 90px; max-width: 90px; }
+  .col-amount { min-width: 125px; max-width: 125px; }
+  .col-deadline { min-width: 100px; max-width: 100px; }
+  .col-fit { min-width: 55px; max-width: 55px; }
+  .col-type { min-width: 95px; max-width: 95px; }
+  .col-apply { min-width: 180px; max-width: 180px; }
+  .col-elig { min-width: 220px; max-width: 220px; }
+  .col-docs { min-width: 200px; max-width: 200px; }
+  .col-notes { min-width: 170px; max-width: 170px; }
+  .col-verif { min-width: 90px; max-width: 90px; }
+  .col-admit { min-width: 90px; max-width: 90px; }
+  .col-schol { min-width: 220px; max-width: 220px; }
+  .sticky-r { min-width: 135px; max-width: 135px; }
+
+  /* Custom tooltip */
+  .tt { position: absolute; background: #17181b; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 12px; line-height: 1.4; max-width: 320px; z-index: 1000; pointer-events: none; display: none; box-shadow: 0 4px 16px rgba(0,0,0,0.24); font-weight: 400; }
+  .tt::after { content: ""; position: absolute; left: 12px; bottom: -5px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #17181b; }
+  .tt.below::after { top: -5px; bottom: auto; border-top: none; border-bottom: 5px solid #17181b; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top">
+    <div>
+      <h1>Scholarships</h1>
+      <div class="sub">MDM / UX / HCI Masters &middot; Canada primary, USA secondary &middot; 2027 intakes</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="last-upd" id="last-updated"></div>
+      <button id="auth-btn" onclick="openAuth()" style="padding:8px 16px; border:1px solid var(--primary); background:var(--primary); color:white; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;">Log in</button>
+    </div>
+  </div>
+
+  <!-- Login modal (hidden until Log in clicked) -->
+  <div id="auth-modal" style="display:none; position:fixed; inset:0; background:rgba(23,24,27,0.5); z-index:2000; align-items:center; justify-content:center;" onclick="if(event.target===this)closeAuth()">
+    <div style="background:white; padding:28px; border-radius:12px; width:360px; max-width:calc(100vw - 40px); box-shadow:0 24px 48px rgba(0,0,0,0.24);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div style="font-size:16px; font-weight:700;">Log in</div>
+        <button onclick="closeAuth()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--text-3);">&times;</button>
+      </div>
+      <div style="font-size:13px; color:var(--text-2); margin-bottom:16px;">Owner-only. Unlocks personal document downloads and applied tracking.</div>
+      <input id="auth-password" type="password" placeholder="Password" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; margin-bottom:10px; box-sizing:border-box;" onkeydown="if(event.key==='Enter')submitAuth()" autocomplete="current-password">
+      <div id="auth-error" style="color:var(--danger); font-size:12px; margin-bottom:10px; display:none;"></div>
+      <button onclick="submitAuth()" style="width:100%; padding:10px; background:var(--primary); color:white; border:none; border-radius:6px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;">Log in</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="all">All <span class="count" id="c-all">0</span></button>
+    <button class="tab" data-tab="actionable">Actionable now <span class="count" id="c-actionable">0</span></button>
+    <button class="tab" data-tab="needs-admit">Needs admit <span class="count" id="c-needs-admit">0</span></button>
+    <button class="tab" data-tab="applied">Applied <span class="count" id="c-applied">0</span></button>
+  </div>
+
+  <div class="filters">
+    <div class="fg">
+      <label>Country</label>
+      <div class="chip-group" data-filter="country">
+        <button class="chip active" data-val="any"><span class="dot"></span>Any</button>
+        <button class="chip" data-val="canada"><span class="dot"></span>Canada</button>
+        <button class="chip" data-val="usa"><span class="dot"></span>USA</button>
+        <button class="chip" data-val="multiple"><span class="dot"></span>Multiple</button>
+      </div>
+    </div>
+    <div class="fg">
+      <label>Intake</label>
+      <select data-filter="intake">
+        <option value="any">Any</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+        <option value="2029">2029</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Admit</label>
+      <select data-filter="admit">
+        <option value="any">Any</option>
+        <option value="required">Required</option>
+        <option value="not-required">Not required</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>URL</label>
+      <select data-filter="verified">
+        <option value="any">Any</option>
+        <option value="verified">Verified</option>
+        <option value="unverified">Aggregator</option>
+      </select>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="compact-toggle">
+      <span class="track"></span>
+      <span class="switch-label">Compact</span>
+    </label>
+    <div class="col-mgr">
+      <button class="btn-ghost" id="mgr-btn">Columns</button>
+      <div class="col-panel" id="mgr-panel"></div>
+    </div>
+  </div>
+
+  <div id="applied-sync" class="applied-sync" style="display:none;">
+    <span>Applied: <span id="applied-ids"></span>. Copy this string and paste in chat.</span>
+    <button class="copy-btn" onclick="copyApplied(event)">Copy</button>
+  </div>
+
+  <div class="table-wrap"><div class="scroll" id="table-wrap"></div></div>
+
+</div>
+
+<!-- Global docs portal — served by /api/docs/[file], only reachable when logged in -->
+<div class="docs-menu" id="global-docs-menu">
+  <div class="docs-menu-inner">
+    <div class="docs-section-title">Resume</div>
+    <a class="docs-item" href="/api/docs/resume">
+      <span class="icon">R</span>
+      <div class="meta"><div class="name">Resume (PDF)</div><div class="desc">Fetched from private repo</div></div>
+    </a>
+    <div class="docs-divider"></div>
+    <div class="docs-section-title">Statement of Purpose</div>
+    <a class="docs-item" href="/api/docs/sop-pdf">
+      <span class="icon">S</span>
+      <div class="meta"><div class="name">SOP (PDF)</div><div class="desc">494 words, one page</div></div>
+    </a>
+    <a class="docs-item" href="/api/docs/sop-docx">
+      <span class="icon">W</span>
+      <div class="meta"><div class="name">SOP (Word)</div><div class="desc">Editable .docx version</div></div>
+    </a>
+  </div>
+</div>
+
+<div class="tt" id="tt"></div>
+
+<script>
+const DATA = /*__DATA_START__*/{"generated_at":"2026-07-20T05:18:23.345410+00:00","scholarships":[{"id":"kc-mahindra-2027","name":"KC Mahindra Post Graduate Studies Abroad","provider":"K.C. Mahindra Education Trust","country":"Multiple","level":"Masters","amount":"Up to INR 10 lakh interest-free loan","deadline":"2027 cycle opens late 2026 / early 2027","target_intake_year":2027,"urgency":"WATCHLIST","fit":8,"type":"Merit + interview, no test","how_to_apply":"Online application, shortlist interview","eligibility":"Indian citizen, first class UG, program starting Aug 2027-Feb 2028.","docs":["UG transcript","Admit letter","CV","Personal statement","LORs","Financial docs","Guarantor"],"notes":"Cycle covers Aug 2027 course start. Interest free loan, guarantor required.","requires_admit":true,"official_url":"https://www.kcmet.org/what-we-do-scholarship-grants.aspx","verified":true,"status":"needs-admit"},{"id":"tmu-tmiss-2027","name":"Toronto Met International Student Scholarship","provider":"Toronto Metropolitan University","country":"Canada","level":"Masters, UG","amount":"Entrance award, varies","deadline":"With graduate admission cycles","target_intake_year":2027,"urgency":"WATCHLIST","fit":8,"type":"Merit, auto considered","how_to_apply":"Considered on admission","eligibility":"New international students admitted to TMU.","docs":["Admission complete"],"notes":"Pairs with your TMU MDM application.","requires_admit":true,"official_url":"https://www.torontomu.ca/graduate/future-students/financing-your-studies/scholarships-awards/toronto-met-international-student/","verified":false,"status":"needs-admit"},{"id":"fulbright-nehru-masters-2028","name":"Fulbright Nehru Master's Fellowship (2028-29)","provider":"USIEF","country":"USA","level":"Masters","amount":"Full tuition, stipend, travel, health","deadline":"Next cycle opens Feb 2027 for 2028-29 fellowship","target_intake_year":2028,"urgency":"WATCHLIST","fit":8,"type":"Merit + interview, no GRE for design","how_to_apply":"USIEF portal, essays, 3 LORs, interview","eligibility":"Indian citizen, 3+ years professional experience, UG 55%+, no prior US degree.","docs":["UG transcripts","3 references","Study objective essay","Personal statement","CV"],"notes":"You missed the 2027-28 cycle by 18 days. Next cycle is for 2028 US intake, not your Winter/Fall 2027 target.","requires_admit":false,"official_url":"https://www.usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-masters-fellowships/","verified":true,"status":"watchlist"},{"id":"ontario-graduate-scholarship-2027","name":"Ontario Graduate Scholarship (OGS)","provider":"Province of Ontario","country":"Canada","level":"Masters, PhD","amount":"CAD 15,000 to 20,000 per year","deadline":"Varies by university (typically Jan-Feb)","target_intake_year":2027,"urgency":"WATCHLIST","fit":8,"type":"Merit, no test","how_to_apply":"Applied via Ontario university you're admitted to","eligibility":"Admit to an Ontario grad program, A- average in last 2 years of study. International students eligible.","docs":["Transcripts","LORs","Research/study plan","CV"],"notes":"Applies through TMU. Apply after admit.","requires_admit":true,"official_url":"https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/PRDR019245.html","verified":false,"status":"needs-admit"},{"id":"education-future-international-2027","name":"Education Future International Scholarship","provider":"Education Future Foundation","country":"Multiple","level":"Masters, UG","amount":"INR 2 to 10 lakh","deadline":"Rolling. 2027 cycle opens ~Sep 2026.","target_intake_year":2027,"urgency":"WATCHLIST","fit":7,"type":"Merit + need, no test","how_to_apply":"Online form + doc upload on application.education-future.org","eligibility":"Indian passport, 60%+ in 10th and 12th, admit or conditional offer, planning 50% education loan.","docs":["10th, 12th marksheets","UG transcript","Admit letter","Passport","SOP","Loan sanction"],"notes":"Rolling deadlines. Apply as soon as admit lands. Real URL verified.","requires_admit":true,"official_url":"https://www.education-future.org/","verified":true,"status":"needs-admit"},{"id":"inlaks-shivdasani-2027","name":"Inlaks Shivdasani Foundation Scholarship","provider":"Inlaks Shivdasani Foundation","country":"USA, UK, Europe","level":"Masters","amount":"Up to USD 120,000","deadline":"2027 cycle expected Feb-Mar 2027","target_intake_year":2027,"urgency":"WATCHLIST","fit":7,"type":"Merit + interview, no test","how_to_apply":"Online application, essays, 3 stage selection","eligibility":"Indian passport, resident in India, born after 1 Jan 1996, UG 65%+ for arts/design, prior admission.","docs":["Passport","UG transcript","Admit letter","2 LORs","Personal statement"],"notes":"MDM and UX not on exclusion list. Strong fit for USA schools. Your 1997 DOB qualifies.","requires_admit":true,"official_url":"https://inlaksfoundation.org/opportunities/scholarship/","verified":true,"status":"needs-admit"},{"id":"aga-khan-isp-2027","name":"Aga Khan Foundation International Scholarship","provider":"AKF (India country office)","country":"Multiple","level":"Masters","amount":"50% grant + 50% interest-free loan","deadline":"31 March 2027","target_intake_year":2027,"urgency":"WATCHLIST","fit":7,"type":"Merit + need, no test","how_to_apply":"AKF India office application","eligibility":"Indian residents, demonstrated financial need, admit to Masters.","docs":["Application form","Admit letter","UG transcript","Financial documents","LORs","Essays"],"notes":"Values community and pluralism.","requires_admit":true,"official_url":"https://the.akdn/en/how-we-work/our-agencies/aga-khan-foundation/international-scholarship-programme","verified":false,"status":"needs-admit"},{"id":"narotam-sekhsaria-2027","name":"Narotam Sekhsaria Scholarship Programme","provider":"Narotam Sekhsaria Foundation","country":"Multiple","level":"Masters","amount":"Up to INR 20 lakh interest-free loan","deadline":"Typically April","target_intake_year":2027,"urgency":"WATCHLIST","fit":7,"type":"Merit + interview","how_to_apply":"Online application, essays, interview","eligibility":"Indian citizen, first class UG, under 30, admit to top ranked program.","docs":["UG transcript","Admit letter","Personal statement","CV","LORs","Financial docs","Guarantor"],"notes":"You qualify (29 in 2027). Interest free loan.","requires_admit":true,"official_url":"https://nsfoundation.co.in/scholarship-program.php","verified":false,"status":"needs-admit"},{"id":"tmu-mdm-entry-scholarship-2027","name":"TMU MDM Entry Scholarship","provider":"Toronto Metropolitan University","country":"Canada","level":"Masters","amount":"Not currently offered","deadline":"\u2014","target_intake_year":2027,"urgency":"WATCHLIST","fit":5,"type":"\u2014","how_to_apply":"Not currently offered","eligibility":"\u2014","docs":[],"notes":"TMU's official MDM page: currently no additional scholarship opportunities available. Verified 19 Jul 2026.","requires_admit":false,"official_url":"https://www.torontomu.ca/master-digital-media/admissions/","verified":true,"status":"watchlist"},{"id":"heinrich-boll-foundation-2027","name":"Heinrich Boll Foundation Scholarship","provider":"Heinrich Boll Stiftung","country":"Germany primary","level":"Masters","amount":"Monthly stipend + fees","deadline":"01 Mar 2027","target_intake_year":2027,"urgency":"WATCHLIST","fit":4,"type":"Merit + values, no test","how_to_apply":"Online application, motivation letter","eligibility":"International students. Civic and political engagement expected.","docs":["UG transcript","CV","Motivation letter","LORs","Language cert","Admit letter"],"notes":"Primarily Germany. Skip unless you add Germany to targets.","requires_admit":true,"official_url":"https://www.boell.de/en/scholarships","verified":false,"status":"needs-admit"},{"id":"vanier-cgs-2027","name":"Vanier Canada Graduate Scholarship","provider":"Government of Canada","country":"Canada","level":"PhD (primary), Masters partial","amount":"CAD 50,000/year for 3 years","deadline":"November each year (via nominating Canadian university)","target_intake_year":2027,"urgency":"WATCHLIST","fit":3,"type":"Merit, no test","how_to_apply":"Nominated by Canadian university you're applying to. Contact grad office.","eligibility":"Doctoral students primarily. Some Masters. High academic excellence + leadership.","docs":["UG/PG transcripts","Research proposal","LORs","Leadership essay","CV"],"notes":"Primarily PhD, low fit for MDM/UX Masters. Kept for reference.","requires_admit":true,"official_url":"https://vanier.gc.ca/en/home-accueil.html","verified":false,"status":"watchlist"},{"id":"ontario-trillium-2027","name":"Ontario Trillium Scholarship","provider":"Province of Ontario","country":"Canada","level":"PhD (primary)","amount":"CAD 40,000/year for 4 years","deadline":"Nominated by Ontario universities in early spring","target_intake_year":2027,"urgency":"WATCHLIST","fit":2,"type":"Merit, no test","how_to_apply":"Nominated by Ontario university on your admit","eligibility":"International doctoral students admitted to an Ontario university with high academic standing.","docs":["Handled by university"],"notes":"PhD focused, not a Masters award. Low fit for you.","requires_admit":true,"official_url":"https://www.sgs.utoronto.ca/awards/ontario-trillium-scholarships-ots/","verified":false,"status":"watchlist"}]}/*__DATA_END__*/;
+
+// Auth state
+let isAuthenticated = false;
+
+async function checkAuth() {
+  try {
+    const r = await fetch("/api/session");
+    const data = await r.json();
+    isAuthenticated = !!data.authenticated;
+  } catch (e) { isAuthenticated = false; }
+  updateAuthUI();
+}
+
+function updateAuthUI() {
+  const btn = document.getElementById("auth-btn");
+  if (isAuthenticated) {
+    btn.textContent = "Log out";
+    btn.style.background = "var(--bg)";
+    btn.style.color = "var(--text)";
+    btn.style.borderColor = "var(--border-strong)";
+    btn.onclick = doLogout;
+  } else {
+    btn.textContent = "Log in";
+    btn.style.background = "var(--primary)";
+    btn.style.color = "white";
+    btn.style.borderColor = "var(--primary)";
+    btn.onclick = openAuth;
+  }
+  render();
+}
+
+function openAuth() {
+  document.getElementById("auth-modal").style.display = "flex";
+  document.getElementById("auth-password").focus();
+  document.getElementById("auth-error").style.display = "none";
+}
+function closeAuth() {
+  document.getElementById("auth-modal").style.display = "none";
+  document.getElementById("auth-password").value = "";
+}
+async function submitAuth() {
+  const pw = document.getElementById("auth-password").value;
+  const err = document.getElementById("auth-error");
+  if (!pw) return;
+  err.style.display = "none";
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+    if (r.ok) { closeAuth(); await checkAuth(); }
+    else { const d = await r.json().catch(() => ({})); err.textContent = d.error || "Wrong password"; err.style.display = "block"; }
+  } catch (e) { err.textContent = "Network error"; err.style.display = "block"; }
+}
+async function doLogout() {
+  await fetch("/api/logout", { method: "POST" });
+  await checkAuth();
+}
+
+const APPLIED_KEY = "scholarship_applied_ids_v1";
+const COLS_KEY = "dashboard_visible_cols_v5";
+const FILTERS_KEY = "dashboard_filters_v5";
+const COMPACT_KEY = "dashboard_compact_v1";
+
+const ALL_COLS = [
+  {id: "country", label: "Country / Level", defaultOn: true},
+  {id: "amount", label: "Amount", defaultOn: true},
+  {id: "deadline", label: "Deadline", defaultOn: true},
+  {id: "fit", label: "Fit", defaultOn: true},
+  {id: "type", label: "Type", defaultOn: true},
+  {id: "admit", label: "Admit letter", defaultOn: true},
+  {id: "verified", label: "URL verified", defaultOn: true},
+  {id: "notes", label: "Notes", defaultOn: true},
+  {id: "apply", label: "How to apply", defaultOn: false},
+  {id: "eligibility", label: "Eligibility", defaultOn: false},
+  {id: "docs", label: "Documents", defaultOn: false},
+];
+
+let state = {
+  tab: "all",
+  country: "any",
+  intake: "any",
+  admit: "any",
+  verified: "any",
+  sort: {col: "fit", dir: "desc"},
+  cols: JSON.parse(localStorage.getItem(COLS_KEY) || "null") || ALL_COLS.filter(c => c.defaultOn).map(c => c.id),
+  compact: localStorage.getItem(COMPACT_KEY) === "1",
+};
+const savedFilters = JSON.parse(localStorage.getItem(FILTERS_KEY) || "null");
+if (savedFilters) Object.assign(state, savedFilters);
+
+function saveFilters() {
+  const {country, intake, admit, verified, sort} = state;
+  localStorage.setItem(FILTERS_KEY, JSON.stringify({country, intake, admit, verified, sort}));
+}
+function saveCols() { localStorage.setItem(COLS_KEY, JSON.stringify(state.cols)); }
+function saveCompact() { localStorage.setItem(COMPACT_KEY, state.compact ? "1" : "0"); }
+
+function getApplied() { try { return JSON.parse(localStorage.getItem(APPLIED_KEY) || "[]"); } catch(e) { return []; } }
+function setApplied(ids) { localStorage.setItem(APPLIED_KEY, JSON.stringify(ids)); refreshSyncBar(); }
+function markApplied(id) { const n = getApplied(); if (!n.includes(id)) n.push(id); setApplied(n); render(); }
+function unmarkApplied(id) { setApplied(getApplied().filter(x => x !== id)); render(); }
+function refreshSyncBar() {
+  const a = getApplied();
+  const bar = document.getElementById("applied-sync");
+  const span = document.getElementById("applied-ids");
+  if (a.length === 0) { bar.style.display = "none"; }
+  else { bar.style.display = "flex"; span.textContent = "MARK_APPLIED:" + a.join(","); }
+}
+function copyApplied(evt) {
+  navigator.clipboard.writeText("MARK_APPLIED:" + getApplied().join(",")).then(() => {
+    const b = evt.target; const old = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500);
+  });
+}
+
+function providerAvatar(name) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = ((hash << 5) - hash + name.charCodeAt(i)) & 0xffffffff;
+  const palette = ["#1a3a6d","#3861fb","#0e7c66","#7a1f8e","#c26014","#a11e5b","#3b6d2e","#5e3aa8","#1e4f8c","#8a6d0b"];
+  const bg = palette[Math.abs(hash) % palette.length];
+  const initials = name.split(/\s+/).map(w => w[0]).filter(c => c && c.match(/[A-Za-z]/)).slice(0,2).join("").toUpperCase();
+  return `<div class="avatar" style="background:${bg}">${initials}</div>`;
+}
+
+function statusText(s) {
+  if (s === "actionable") return `<span class="status-actionable">Actionable</span>`;
+  if (s === "needs-admit") return `<span class="status-blocked">Needs admit</span>`;
+  return `<span class="status-watch">Watchlist</span>`;
+}
+
+function parseDeadline(s) {
+  const m = s.deadline.match(/(\d{2})\s+(\w{3})\s+(\d{4})/);
+  if (!m) return {text: s.deadline, days: null};
+  const months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  const d = new Date(parseInt(m[3]), months[m[2].slice(0,3)], parseInt(m[1]));
+  const now = new Date();
+  const days = Math.ceil((d - now) / 86400000);
+  return {text: s.deadline, days};
+}
+
+function esc(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g, '&quot;'); }
+function tt(text) { return `data-tt="${esc(text)}"`; }
+
+function deadlineCell(s) {
+  const p = parseDeadline(s);
+  let cls = "";
+  if (p.days !== null) {
+    if (p.days <= 30 && p.days > 0) cls = "deadline-urgent";
+    else if (p.days <= 90 && p.days > 0) cls = "deadline-medium";
+  }
+  const daysText = p.days !== null && p.days > 0 ? `<div class="deadline-days">${p.days} days left</div>` : "";
+  return `<td class="col-deadline"><div class="clamp ${cls}" ${tt(p.text)}>${p.text}</div>${daysText}</td>`;
+}
+
+function matchesFilters(s) {
+  const c = s.country.toLowerCase();
+  if (state.country === "canada" && !c.includes("canada") && !c.includes("multiple")) return false;
+  if (state.country === "usa" && !c.includes("usa") && !c.includes("united states") && !c.includes("multiple")) return false;
+  if (state.country === "multiple" && !c.includes("multiple")) return false;
+  if (state.intake !== "any" && String(s.target_intake_year) !== state.intake) return false;
+  if (state.admit === "required" && !s.requires_admit) return false;
+  if (state.admit === "not-required" && s.requires_admit) return false;
+  if (state.verified === "verified" && !s.verified) return false;
+  if (state.verified === "unverified" && s.verified) return false;
+  return true;
+}
+
+// Per-row menu content lives in the global portal (see body). Rows just show a trigger.
+
+function scholarshipRow(s, idx) {
+  const applied = getApplied().includes(s.id);
+  const docsList = (s.docs || []).map(d => `<li>${d}</li>`).join("");
+  const docsTooltip = (s.docs || []).join(", ");
+  const applyBtn = applied
+    ? `<button class="btn btn-applied" onclick="unmarkApplied('${s.id}')">Applied ✓</button>`
+    : `<button class="btn btn-apply" onclick="markApplied('${s.id}')">Mark applied</button>`;
+
+  const cells = {
+    country: `<td class="col-country"><div class="clamp" ${tt(s.country)}>${s.country}</div><div class="provider clamp" ${tt(s.level)}>${s.level}</div></td>`,
+    amount: `<td class="col-amount"><div class="clamp" ${tt(s.amount)}>${s.amount}</div></td>`,
+    deadline: deadlineCell(s),
+    fit: `<td class="col-fit fit-cell fit-${s.fit}">${s.fit}</td>`,
+    type: `<td class="col-type"><div class="clamp" ${tt(s.type)}>${s.type}</div></td>`,
+    apply: `<td class="col-apply"><div class="clamp" ${tt(s.how_to_apply)}>${s.how_to_apply}</div></td>`,
+    eligibility: `<td class="col-elig"><div class="cell-block clamp" ${tt(s.eligibility)}>${s.eligibility}</div></td>`,
+    docs: `<td class="col-docs" ${tt(docsTooltip)}><ul class="docs-list">${docsList}</ul></td>`,
+    notes: `<td class="col-notes"><div class="cell-block clamp" ${tt(s.notes)}>${s.notes}</div></td>`,
+    verified: `<td class="col-verif">${s.verified ? '<span class="verified-yes">Verified</span>' : '<span class="verified-no">Aggregator</span>'}</td>`,
+    admit: `<td class="col-admit">${s.requires_admit ? '<span class="admit-yes">Required</span>' : '<span class="admit-no">Not required</span>'}</td>`,
+  };
+  const middle = state.cols.map(id => cells[id]).join("");
+
+  return `<tr>
+    <td class="sticky-l col-num">${idx + 1}</td>
+    <td class="sticky-l col-schol">
+      <div class="schol-row">
+        ${providerAvatar(s.provider)}
+        <div class="schol-info">
+          <a class="schol-link clamp" href="${s.official_url}" target="_blank" rel="noopener" ${tt(s.name + ' — opens ' + s.official_url)}>${s.name}</a>
+          <div class="provider clamp" ${tt(s.provider)}>${s.provider}</div>
+          <div class="status-line">${statusText(s.status)}</div>
+        </div>
+      </div>
+    </td>
+    ${middle}
+    ${isAuthenticated ? `<td class="sticky-r">
+      <div class="actions">
+        <div class="docs-drop">
+          <button class="docs-btn">Documents ▾</button>
+        </div>
+        ${applyBtn}
+      </div>
+    </td>` : ""}
+  </tr>`;
+}
+
+function tableHead() {
+  const headers = {
+    country: `<th class="col-country">Country<span class="th-sub">Level</span></th>`,
+    amount: `<th class="col-amount">Amount</th>`,
+    deadline: `<th class="col-deadline">Deadline<span class="th-sub">days left</span></th>`,
+    fit: `<th class="col-fit sortable" data-sort="fit">Fit<span class="th-sub">1-10</span>${state.sort.col === "fit" ? `<span class="arrow">${state.sort.dir === "desc" ? "▼" : "▲"}</span>` : ""}</th>`,
+    type: `<th class="col-type">Type</th>`,
+    apply: `<th class="col-apply">How to apply</th>`,
+    eligibility: `<th class="col-elig">Eligibility</th>`,
+    docs: `<th class="col-docs">Documents required</th>`,
+    notes: `<th class="col-notes">Notes</th>`,
+    verified: `<th class="col-verif">URL<span class="th-sub">verified</span></th>`,
+    admit: `<th class="col-admit">Admit letter</th>`,
+  };
+  return state.cols.map(id => headers[id]).join("");
+}
+
+function sortRows(rows) {
+  const {col, dir} = state.sort;
+  const mult = dir === "desc" ? -1 : 1;
+  if (col === "fit") return rows.sort((a, b) => (a.fit - b.fit) * mult);
+  return rows;
+}
+
+function render() {
+  const applied = getApplied();
+  let rows = DATA.scholarships.filter(matchesFilters);
+  if (state.tab === "applied") rows = rows.filter(s => applied.includes(s.id));
+  else if (state.tab === "actionable") rows = rows.filter(s => s.status === "actionable" && !applied.includes(s.id));
+  else if (state.tab === "needs-admit") rows = rows.filter(s => s.status === "needs-admit" && !applied.includes(s.id));
+  else rows = rows.filter(s => !applied.includes(s.id));
+
+  rows = sortRows(rows);
+
+  const wrap = document.getElementById("table-wrap");
+  if (rows.length === 0) {
+    wrap.innerHTML = `<div class="empty">No scholarships match these filters. Try widening them.</div>`;
+  } else {
+    wrap.innerHTML = `<table>
+      <thead><tr>
+        <th class="sticky-l col-num">#</th>
+        <th class="sticky-l col-schol">Scholarship link<span class="th-sub">Provider</span></th>
+        ${tableHead()}
+        ${isAuthenticated ? '<th class="sticky-r">Actions</th>' : ""}
+      </tr></thead>
+      <tbody class="${state.compact ? "compact" : ""}">${rows.map((s, i) => scholarshipRow(s, i)).join("")}</tbody>
+    </table>`;
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.onclick = () => {
+        const col = th.dataset.sort;
+        if (state.sort.col === col) state.sort.dir = state.sort.dir === "desc" ? "asc" : "desc";
+        else { state.sort.col = col; state.sort.dir = "desc"; }
+        saveFilters(); render();
+      };
+    });
+    wireDocsDrops();
+  }
+
+  const visible = DATA.scholarships.filter(matchesFilters);
+  document.getElementById("c-all").textContent = visible.filter(s => !applied.includes(s.id)).length;
+  document.getElementById("c-actionable").textContent = visible.filter(s => s.status === "actionable" && !applied.includes(s.id)).length;
+  document.getElementById("c-needs-admit").textContent = visible.filter(s => s.status === "needs-admit" && !applied.includes(s.id)).length;
+  document.getElementById("c-applied").textContent = applied.length;
+}
+
+// Filters
+document.querySelectorAll(".chip-group").forEach(cg => {
+  const key = cg.dataset.filter;
+  cg.querySelectorAll(".chip").forEach(btn => {
+    if (btn.dataset.val === state[key]) btn.classList.add("active");
+    else btn.classList.remove("active");
+    btn.onclick = () => {
+      cg.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state[key] = btn.dataset.val;
+      saveFilters(); render();
+    };
+  });
+});
+document.querySelectorAll("select[data-filter]").forEach(sel => {
+  const key = sel.dataset.filter;
+  sel.value = state[key];
+  sel.onchange = () => { state[key] = sel.value; saveFilters(); render(); };
+});
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.tab = btn.dataset.tab;
+    render();
+  };
+});
+
+const compactCb = document.getElementById("compact-toggle");
+compactCb.checked = state.compact;
+compactCb.onchange = () => { state.compact = compactCb.checked; saveCompact(); render(); };
+
+const panel = document.getElementById("mgr-panel");
+const mgrBtn = document.getElementById("mgr-btn");
+panel.innerHTML = ALL_COLS.map(c => `<label><input type="checkbox" data-col="${c.id}" ${state.cols.includes(c.id) ? "checked" : ""}> ${c.label}</label>`).join("");
+mgrBtn.onclick = (e) => { e.stopPropagation(); panel.classList.toggle("show"); };
+document.body.addEventListener("click", (e) => {
+  if (!panel.contains(e.target) && e.target !== mgrBtn) panel.classList.remove("show");
+});
+panel.querySelectorAll("input").forEach(cb => {
+  cb.onchange = () => {
+    const id = cb.dataset.col;
+    if (cb.checked && !state.cols.includes(id)) state.cols.push(id);
+    else if (!cb.checked) state.cols = state.cols.filter(x => x !== id);
+    saveCols(); render();
+  };
+});
+
+// Docs dropdown — global portal in <body>, positioned at hovered button.
+// This bypasses the sticky column's stacking context that was hiding the menu behind rows below.
+const globalDocsMenu = document.getElementById("global-docs-menu");
+let docsHideTimer = null;
+let docsCurrentDrop = null;
+globalDocsMenu.addEventListener("mouseenter", () => clearTimeout(docsHideTimer));
+globalDocsMenu.addEventListener("mouseleave", () => {
+  docsHideTimer = setTimeout(() => {
+    globalDocsMenu.style.display = "none";
+    if (docsCurrentDrop) docsCurrentDrop.classList.remove("open");
+    docsCurrentDrop = null;
+  }, 120);
+});
+function wireDocsDrops() {
+  document.querySelectorAll(".docs-drop").forEach(drop => {
+    drop.onmouseenter = () => {
+      clearTimeout(docsHideTimer);
+      if (docsCurrentDrop && docsCurrentDrop !== drop) docsCurrentDrop.classList.remove("open");
+      docsCurrentDrop = drop;
+      const btn = drop.querySelector(".docs-btn");
+      const r = btn.getBoundingClientRect();
+      globalDocsMenu.style.display = "block";
+      const mh = globalDocsMenu.offsetHeight;
+      const mw = globalDocsMenu.offsetWidth;
+      let top = r.bottom + 4;
+      if (top + mh > window.innerHeight - 12) top = Math.max(12, r.top - 4 - mh);
+      let left = r.right - mw;
+      if (left < 12) left = 12;
+      globalDocsMenu.style.top = top + "px";
+      globalDocsMenu.style.left = left + "px";
+      drop.classList.add("open");
+    };
+    drop.onmouseleave = () => {
+      docsHideTimer = setTimeout(() => {
+        globalDocsMenu.style.display = "none";
+        if (docsCurrentDrop) docsCurrentDrop.classList.remove("open");
+        docsCurrentDrop = null;
+      }, 120);
+    };
+  });
+}
+
+// Custom tooltip
+const tooltip = document.getElementById("tt");
+let ttTimer = null;
+document.body.addEventListener("mouseover", (e) => {
+  const el = e.target.closest("[data-tt]");
+  if (!el) return;
+  const text = el.getAttribute("data-tt");
+  if (!text) return;
+  clearTimeout(ttTimer);
+  ttTimer = setTimeout(() => {
+    tooltip.textContent = text;
+    tooltip.classList.remove("below");
+    tooltip.style.display = "block";
+    const r = el.getBoundingClientRect();
+    const th = tooltip.offsetHeight;
+    const tw = tooltip.offsetWidth;
+    let left = r.left + window.scrollX;
+    if (left + tw > window.innerWidth + window.scrollX - 12) left = window.innerWidth + window.scrollX - tw - 12;
+    if (left < 8) left = 8;
+    const above = r.top + window.scrollY - th - 10;
+    const below = r.bottom + window.scrollY + 10;
+    if (r.top - th - 10 < 0) {
+      tooltip.style.top = below + "px";
+      tooltip.classList.add("below");
+    } else {
+      tooltip.style.top = above + "px";
+    }
+    tooltip.style.left = left + "px";
+  }, 200);
+});
+document.body.addEventListener("mouseout", (e) => {
+  const el = e.target.closest("[data-tt]");
+  if (el) { clearTimeout(ttTimer); tooltip.style.display = "none"; }
+});
+
+document.getElementById("last-updated").textContent = "Last updated: " + DATA.generated_at.slice(0, 10);
+refreshSyncBar();
+checkAuth(); // will call render() after resolving auth state
+</script>
+
+</body>
+</html>

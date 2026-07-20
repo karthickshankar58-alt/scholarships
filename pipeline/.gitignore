@@ -1,0 +1,13 @@
+# Never commit these to any public repo
+cache/
+*.pyc
+__pycache__/
+.env
+.env.local
+
+# Personal files (belong in private repo, never public)
+../docs/
+../sops/
+../applied/
+../applied.json
+../tracker.xlsx

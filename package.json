@@ -1,0 +1,14 @@
+{
+  "name": "scholarships",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scholarship discovery dashboard for Indian students pursuing Masters abroad. Public read, personal features behind password login.",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel deploy --prod",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  }
+}

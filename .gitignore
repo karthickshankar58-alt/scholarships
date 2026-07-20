@@ -1,0 +1,27 @@
+# Never commit these
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel/
+
+# Pipeline caches — regenerated on each run
+pipeline/cache/
+pipeline/fetch_report.json
+pipeline/__pycache__/
+**/__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Absolutely never — personal files that belong ONLY in the private repo
+docs/
+sops/
+applied.json
+private/
+tracker.xlsx
+*.pdf
+*.docx
+!pipeline/**/*.md
